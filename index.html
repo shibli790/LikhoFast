@@ -448,114 +448,140 @@
 
     /* pop up ? */
     .contact-btn {
-  position: fixed;
-  right: 25px;
-  bottom: 25px;
-  z-index: 999;
-  background: #20b875;
-  color: #071b10;
-  border: none;
-  border-radius: 50px;
-  padding: 13px 22px;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0 5px 25px #20b87555;
-  transition: .3s;
-}
-.contact-btn:hover {
-  transform: translateY(-4px);
-  background: #43d58a;
-}
+      position: fixed;
+      right: 25px;
+      bottom: 25px;
+      z-index: 999;
+      background: #20b875;
+      color: #071b10;
+      border: none;
+      border-radius: 50px;
+      padding: 13px 22px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 5px 25px #20b87555;
+      transition: .3s;
+    }
 
-.contact-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.75);
-  backdrop-filter: blur(6px);
-  z-index: 1000;
-  align-items: center;
-  justify-content: center;
-  padding: 15px;
-}
-.contact-overlay.show { display: flex; }
+    .contact-btn:hover {
+      transform: translateY(-4px);
+      background: #43d58a;
+    }
 
-.contact-box {
-  width: 100%;
-  max-width: 370px;
-  background: linear-gradient(145deg,#173b28,#0b1b12);
-  border: 1px solid #3b8055;
-  border-radius: 20px;
-  padding: 28px 22px;
-  text-align: center;
-  color: #e8f4ec;
-  position: relative;
-  box-shadow: 0 20px 70px #0009;
-  animation: popup .3s ease;
-}
-@keyframes popup {
-  from { opacity: 0; transform: scale(.85) translateY(15px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
-}
+    .contact-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .75);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+    }
 
-.contact-close {
-  position: absolute;
-  top: 12px;
-  right: 15px;
-  border: 0;
-  background: transparent;
-  color: white;
-  font-size: 25px;
-  cursor: pointer;
-}
+    .contact-overlay.show {
+      display: flex;
+    }
 
-.contact-photo {
-  width: 115px;
-  height: 115px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 4px solid #43d58a;
-  box-shadow: 0 0 20px #43d58a55;
-}
+    .contact-box {
+      width: 100%;
+      max-width: 370px;
+      background: linear-gradient(145deg, #173b28, #0b1b12);
+      border: 1px solid #3b8055;
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      color: #e8f4ec;
+      position: relative;
+      box-shadow: 0 20px 70px #0009;
+      animation: popup .3s ease;
+    }
 
-.contact-box h2 {
-  margin: 13px 0 3px;
-  font-size: 23px;
-}
-.contact-box p {
-  color: #a5c3af;
-  margin: 0 0 20px;
-  font-size: 14px;
-}
+    @keyframes popup {
+      from {
+        opacity: 0;
+        transform: scale(.85) translateY(15px);
+      }
 
-.social-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  text-decoration: none;
-  padding: 12px;
-  margin-top: 10px;
-  border-radius: 10px;
-  color: white;
-  font-weight: 600;
-  transition: .25s;
-}
-.social-link:hover {
-  transform: translateY(-3px);
-  filter: brightness(1.2);
-}
-.facebook { background: #1877f2; }
-.linkedin { background: #0a66c2; }
-.github { background: #30363d; }
-.email { background: #28784d; }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
 
-.contact-footer {
-  margin-top: 18px;
-  color: #789985;
-  font-size: 11px;
-}
+    .contact-close {
+      position: absolute;
+      top: 12px;
+      right: 15px;
+      border: 0;
+      background: transparent;
+      color: white;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    .contact-photo {
+      width: 115px;
+      height: 115px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #43d58a;
+      box-shadow: 0 0 20px #43d58a55;
+    }
+
+    .contact-box h2 {
+      margin: 13px 0 3px;
+      font-size: 23px;
+    }
+
+    .contact-box p {
+      color: #a5c3af;
+      margin: 0 0 20px;
+      font-size: 14px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 10px;
+      color: white;
+      font-weight: 600;
+      transition: .25s;
+    }
+
+    .social-link:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.2);
+    }
+
+    .facebook {
+      background: #1877f2;
+    }
+
+    .linkedin {
+      background: #0a66c2;
+    }
+
+    .github {
+      background: #30363d;
+    }
+
+    .email {
+      background: #28784d;
+    }
+
+    .contact-footer {
+      margin-top: 18px;
+      color: #789985;
+      font-size: 11px;
+    }
   </style>
 </head>
 
@@ -632,48 +658,50 @@
   <button class="contact-btn" id="contactOpen">
     ✉ Contact Me
   </button>
-  
+
   <!-- Popup -->
   <div class="contact-overlay" id="contactPopup">
     <div class="contact-box">
-  
+
       <button class="contact-close" id="contactClose">&times;</button>
-  
+
       <!-- YOUR PROFILE IMAGE -->
-      <img class="contact-photo" src="YOUR_PROFILE_IMAGE_URL" alt="My Profile"
+      <img class="contact-photo" src="https://i.ibb.co.com/xSFZbf95/P.png" alt="My Profile"
         onerror="this.src='https://placehold.co/150x150/173b28/ffffff?text=Profile'">
-  
+
       <!-- YOUR NAME -->
-      <h2>Your Name</h2>
+      <h2>MD SHIBLI AHMED</h2>
       <p>Typing Practice Website Developer</p>
-  
+
       <!-- SOCIAL LINKS -->
-      <a class="social-link facebook" href="YOUR_FACEBOOK_PROFILE_LINK" target="_blank" rel="noopener noreferrer">
+      <a class="social-link facebook" href="https://www.facebook.com/share/1CS8rZXHHK/?mibextid=wwXIfr" target="_blank"
+        rel="noopener noreferrer">
         f &nbsp; Facebook Profile
       </a>
-  
-      <a class="social-link linkedin" href="YOUR_LINKEDIN_PROFILE_LINK" target="_blank" rel="noopener noreferrer">
+
+      <a class="social-link linkedin" href="www.linkedin.com/in/mdshibliahmed
+" target="_blank" rel="noopener noreferrer">
         in &nbsp; LinkedIn Profile
       </a>
-  
-      <a class="social-link github" href="YOUR_GITHUB_PROFILE_LINK" target="_blank" rel="noopener noreferrer">
+
+      <a class="social-link github" href="https://github.com/shibli790" target="_blank" rel="noopener noreferrer">
         ◆ &nbsp; GitHub Profile
       </a>
-  
-      <a class="social-link email" href="mailto:YOUR_EMAIL_ADDRESS">
+
+      <a class="social-link email" href="shibliahmed444@gmail.com">
         ✉ &nbsp; Send Email
       </a>
-  
+
       <div class="contact-footer">
         Thanks for visiting my website ❤️
       </div>
-  
+
     </div>
   </div>
   <script>
     const contactOpen = document.getElementById("contactOpen");
-      const contactClose = document.getElementById("contactClose");
-      const contactPopup = document.getElementById("contactPopup");
+    const contactClose = document.getElementById("contactClose");
+    const contactPopup = document.getElementById("contactPopup");
 
     const lessons = {
       home: [
@@ -729,24 +757,24 @@
     $("typing").addEventListener("keydown", e => { if (e.key === "Enter" && finished) { e.preventDefault(); resetLesson() } });
     resetLesson();
     contactOpen.addEventListener("click", () => {
-        contactPopup.classList.add("show");
-      });
+      contactPopup.classList.add("show");
+    });
 
-      contactClose.addEventListener("click", () => {
+    contactClose.addEventListener("click", () => {
+      contactPopup.classList.remove("show");
+    });
+
+    contactPopup.addEventListener("click", (e) => {
+      if (e.target === contactPopup) {
         contactPopup.classList.remove("show");
-      });
+      }
+    });
 
-      contactPopup.addEventListener("click", (e) => {
-        if (e.target === contactPopup) {
-          contactPopup.classList.remove("show");
-        }
-      });
-
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          contactPopup.classList.remove("show");
-        }
-      });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        contactPopup.classList.remove("show");
+      }
+    });
   </script>
 </body>
 
