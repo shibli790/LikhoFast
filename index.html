@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Typing Practice</title>
+  <style>
+    :root {
+      --bg: #08140e;
+      --panel: #10251a;
+      --panel2: #0a1911;
+      --line: #315440;
+      --text: #e8f4ec;
+      --muted: #9bb5a4;
+      --green: #43d58a;
+      --red: #ff626c;
+      --blue: #31a9ff;
+      --purple: #bd6cff;
+      --gold: #f6cf58
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at top, #173526 0, #08150f 55%, #06100b 100%);
+      color: var(--text);
+      font: 16px/1.5 system-ui, Segoe UI, Arial, sans-serif;
+      min-height: 100vh
+    }
+
+    .wrap {
+      width: min(1100px, 94%);
+      margin: 26px auto 50px
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: #142c20;
+      border: 1px solid #42644e;
+      border-radius: 14px;
+      padding: 13px 18px
+    }
+
+    .brand {
+      font-weight: 800
+    }
+
+    .brand span {
+      color: var(--green)
+    }
+
+    .stats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .stat {
+      background: #08170f;
+      border: 1px solid #294b36;
+      border-radius: 9px;
+      padding: 6px 11px;
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .stat b {
+      color: white;
+      font-size: 15px;
+      margin-left: 5px
+    }
+
+    .hero {
+      margin: 22px 0 16px
+    }
+
+    .hero h1 {
+      font-size: clamp(25px, 4vw, 36px);
+      margin: 0 0 5px
+    }
+
+    .hero p {
+      color: var(--muted);
+      margin: 0
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 17px 0
+    }
+
+    .tabs {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap
+    }
+
+    .tab,
+    .select,
+    .btn {
+      border: 1px solid #355c43;
+      background: #12271b;
+      color: #d8eade;
+      border-radius: 9px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 650
+    }
+
+    .tab.active {
+      background: #1c5939;
+      border-color: var(--green);
+      color: white
+    }
+
+    .select {
+      outline: none
+    }
+
+    .toolbar label {
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .panel {
+      background: linear-gradient(145deg, #142b20, #0d1d14);
+      border: 1px solid #365b43;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 16px 40px #0003
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px
+    }
+
+    .pill {
+      font-size: 12px;
+      text-transform: uppercase;
+      color: #b7e7c8;
+      background: #1b5034;
+      border: 1px solid #32744b;
+      padding: 5px 10px;
+      border-radius: 20px
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .progress-wrap {
+      height: 7px;
+      background: #263a2d;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 0 0 15px
+    }
+
+    .progress {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #36a8ff, #43d58a);
+      transition: width .2s
+    }
+
+    .prompt {
+      min-height: 125px;
+      background: #09180f;
+      border: 1px solid #284734;
+      border-radius: 11px;
+      padding: 18px;
+      font: clamp(19px, 3vw, 25px)/2 monospace;
+      letter-spacing: 1.5px;
+      word-break: break-word
+    }
+
+    .prompt .done {
+      color: var(--green)
+    }
+
+    .prompt .wrong {
+      color: var(--red);
+      background: #4c1720;
+      border-radius: 3px;
+      text-decoration: underline;
+      text-decoration-color: #ff626c
+    }
+
+    .prompt .current {
+      background: var(--gold);
+      color: #182014;
+      border-radius: 3px;
+      box-shadow: 0 0 12px #f6cf5870
+    }
+
+    .prompt .pending {
+      color: #8da596
+    }
+
+    .inputrow {
+      display: flex;
+      gap: 9px;
+      margin-top: 13px;
+      flex-wrap: wrap
+    }
+
+    .typing {
+      flex: 1;
+      min-width: 190px;
+      background: #07140d;
+      border: 1px solid #42644e;
+      border-radius: 10px;
+      padding: 14px;
+      color: white;
+      font: 17px monospace;
+      outline: none
+    }
+
+    .typing:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px #43d58a20
+    }
+
+    .typing:disabled {
+      opacity: .6
+    }
+
+    .btn {
+      border: 0;
+      background: var(--green);
+      color: #082013
+    }
+
+    .btn.secondary {
+      background: #213d2c;
+      color: #d9eee0;
+      border: 1px solid #42644e
+    }
+
+    .btn:disabled {
+      opacity: .45;
+      cursor: not-allowed
+    }
+
+    .keyboard {
+      margin-top: 19px;
+      background: #0a1911;
+      border: 1px solid #294a35;
+      border-radius: 13px;
+      padding: 13px;
+      overflow: hidden
+    }
+
+    .keyrow {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      margin: 5px 0
+    }
+
+    .key {
+      height: 43px;
+      min-width: 0;
+      flex: 1;
+      max-width: 72px;
+      border: 1px solid #45624e;
+      border-bottom-width: 3px;
+      border-radius: 7px;
+      background: linear-gradient(#20392a, #14271c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e5f0e8;
+      font-weight: 650
+    }
+
+    .key.wide {
+      max-width: 100px;
+      flex: 1.5
+    }
+
+    .key.space {
+      max-width: 340px;
+      flex: 5
+    }
+
+    .key.target {
+      background: #164c77;
+      border-color: #2daaff;
+      color: white;
+      box-shadow: 0 0 13px #31a9ff55
+    }
+
+    .key.target.bottom {
+      background: #50236d;
+      border-color: #bd6cff;
+      box-shadow: 0 0 13px #bd6cff55
+    }
+
+    .guide {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 13px
+    }
+
+    .guide-card {
+      border: 1px solid #31533d;
+      border-radius: 10px;
+      padding: 12px;
+      background: #102318;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .guide-card b {
+      color: #e8f4ec;
+      display: block;
+      margin-bottom: 4px
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: #020805c9;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 5
+    }
+
+    .overlay.show {
+      display: flex
+    }
+
+    .modal {
+      width: min(470px, 100%);
+      background: linear-gradient(145deg, #183424, #0d1b13);
+      border: 1px solid #4b7959;
+      border-radius: 17px;
+      padding: 24px;
+      box-shadow: 0 25px 90px #0009
+    }
+
+    .modal h2 {
+      margin: 0 0 5px;
+      font-size: 26px
+    }
+
+    .modal p {
+      color: var(--muted);
+      margin: 0 0 17px
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin: 16px 0
+    }
+
+    .result {
+      background: #09180f;
+      border: 1px solid #2e503a;
+      border-radius: 10px;
+      padding: 12px
+    }
+
+    .result span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .result strong {
+      font-size: 23px
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap
+    }
+
+    .modal-actions .btn {
+      flex: 1;
+      min-width: 130px;
+      padding: 12px
+    }
+
+    .footer {
+      text-align: center;
+      color: #799282;
+      font-size: 12px;
+      margin: 19px 0
+    }
+
+    @media(max-width:620px) {
+      .panel {
+        padding: 13px
+      }
+
+      .key {
+        height: 35px;
+        font-size: 11px
+      }
+
+      .keyrow {
+        gap: 2px
+      }
+
+      .prompt {
+        padding: 12px;
+        letter-spacing: .5px
+      }
+
+      .guide {
+        grid-template-columns: 1fr
+      }
+
+      .topbar {
+        align-items: flex-start
+      }
+
+      .toolbar {
+        align-items: flex-start;
+        flex-direction: column
+      }
+    }
+
+    /* pop up ? */
+    .contact-btn {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 999;
+  background: #20b875;
+  color: #071b10;
+  border: none;
+  border-radius: 50px;
+  padding: 13px 22px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 25px #20b87555;
+  transition: .3s;
+}
+.contact-btn:hover {
+  transform: translateY(-4px);
+  background: #43d58a;
+}
+
+.contact-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.75);
+  backdrop-filter: blur(6px);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+.contact-overlay.show { display: flex; }
+
+.contact-box {
+  width: 100%;
+  max-width: 370px;
+  background: linear-gradient(145deg,#173b28,#0b1b12);
+  border: 1px solid #3b8055;
+  border-radius: 20px;
+  padding: 28px 22px;
+  text-align: center;
+  color: #e8f4ec;
+  position: relative;
+  box-shadow: 0 20px 70px #0009;
+  animation: popup .3s ease;
+}
+@keyframes popup {
+  from { opacity: 0; transform: scale(.85) translateY(15px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.contact-close {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.contact-photo {
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #43d58a;
+  box-shadow: 0 0 20px #43d58a55;
+}
+
+.contact-box h2 {
+  margin: 13px 0 3px;
+  font-size: 23px;
+}
+.contact-box p {
+  color: #a5c3af;
+  margin: 0 0 20px;
+  font-size: 14px;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 10px;
+  color: white;
+  font-weight: 600;
+  transition: .25s;
+}
+.social-link:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.2);
+}
+.facebook { background: #1877f2; }
+.linkedin { background: #0a66c2; }
+.github { background: #30363d; }
+.email { background: #28784d; }
+
+.contact-footer {
+  margin-top: 18px;
+  color: #789985;
+  font-size: 11px;
+}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">⌨ <span>Typing</span> Practice</div>
+      <div class="stats">
+        <div class="stat">TIME LEFT <b id="time">Untimed</b></div>
+        <div class="stat">WPM <b id="wpm">0</b></div>
+        <div class="stat">ACCURACY <b id="accuracy">100%</b></div>
+      </div>
+    </header>
+    <section class="hero">
+      <h1>Build your typing speed</h1>
+      <p>Start typing to begin the timer. Finish a row's lesson to see your result.</p>
+    </section>
+    <div class="toolbar">
+      <nav class="tabs"><button class="tab" data-mode="home">Home Row</button><button class="tab active"
+          data-mode="top">Top Row</button><button class="tab" data-mode="bottom">Bottom Row</button><button class="tab"
+          data-mode="mixed">Mixed</button></nav>
+      <label for="duration">Time limit</label><select class="select" id="duration">
+        <option value="0">No timer</option>
+        <option value="60">1 minute</option>
+        <option value="120">2 minutes</option>
+        <option value="180" selected>3 minutes</option>
+        <option value="300">5 minutes</option>
+        <option value="600">10 minutes</option>
+      </select>
+    </div>
+    <main class="panel">
+      <div class="panel-head"><span class="pill" id="modeLabel">Top row practice</span><span class="hint"
+          id="lineInfo">Line 1 of 5 · Timer starts with your first keystroke</span></div>
+      <div class="progress-wrap">
+        <div class="progress" id="progress"></div>
+      </div>
+      <div class="prompt" id="prompt" aria-live="polite"></div>
+      <div class="inputrow"><input class="typing" id="typing" type="text" autocomplete="off" autocapitalize="off"
+          spellcheck="false" placeholder="Start typing here…" aria-label="Typing practice input"><button
+          class="btn secondary" id="restart">Restart</button></div>
+      <div class="keyboard" aria-label="Keyboard layout">
+        <div class="keyrow" id="numberRow"></div>
+        <div class="keyrow" id="topRow"></div>
+        <div class="keyrow" id="homeRow"></div>
+        <div class="keyrow" id="bottomRow"></div>
+        <div class="keyrow" id="spaceRow"></div>
+      </div>
+      <div class="guide">
+        <div class="guide-card"><b>🟢 Correct letters</b>Correct keystrokes turn green. The next key is highlighted on
+          the keyboard.</div>
+        <div class="guide-card"><b>🔴 Mistakes</b>Wrong letters turn red. Accuracy and mistake count are included in
+          your result.</div>
+      </div>
+    </main>
+    <div class="footer">Accuracy first, speed next · Practice a little every day</div>
+  </div>
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="modal">
+      <h2 id="resultTitle">Practice complete!</h2>
+      <p id="resultMessage">Here is your result.</p>
+      <div class="result-grid">
+        <div class="result"><span>Net WPM</span><strong id="rWpm">0</strong></div>
+        <div class="result"><span>Accuracy</span><strong id="rAccuracy">100%</strong></div>
+        <div class="result"><span>Correct characters</span><strong id="rCorrect">0</strong></div>
+        <div class="result"><span>Mistakes</span><strong id="rMistakes">0</strong></div>
+        <div class="result"><span>Time used</span><strong id="rTime">0s</strong></div>
+        <div class="result"><span>Lines completed</span><strong id="rLines">0/0</strong></div>
+      </div>
+      <div class="modal-actions"><button class="btn secondary" id="okRestart">OK · Restart</button><button class="btn"
+          id="nextRow">Next Row →</button></div>
+    </div>
+  </div>
+  <!-- Floating Contact Button -->
+  <button class="contact-btn" id="contactOpen">
+    ✉ Contact Me
+  </button>
+  
+  <!-- Popup -->
+  <div class="contact-overlay" id="contactPopup">
+    <div class="contact-box">
+  
+      <button class="contact-close" id="contactClose">&times;</button>
+  
+      <!-- YOUR PROFILE IMAGE -->
+      <img class="contact-photo" src="YOUR_PROFILE_IMAGE_URL" alt="My Profile"
+        onerror="this.src='https://placehold.co/150x150/173b28/ffffff?text=Profile'">
+  
+      <!-- YOUR NAME -->
+      <h2>Your Name</h2>
+      <p>Typing Practice Website Developer</p>
+  
+      <!-- SOCIAL LINKS -->
+      <a class="social-link facebook" href="YOUR_FACEBOOK_PROFILE_LINK" target="_blank" rel="noopener noreferrer">
+        f &nbsp; Facebook Profile
+      </a>
+  
+      <a class="social-link linkedin" href="YOUR_LINKEDIN_PROFILE_LINK" target="_blank" rel="noopener noreferrer">
+        in &nbsp; LinkedIn Profile
+      </a>
+  
+      <a class="social-link github" href="YOUR_GITHUB_PROFILE_LINK" target="_blank" rel="noopener noreferrer">
+        ◆ &nbsp; GitHub Profile
+      </a>
+  
+      <a class="social-link email" href="mailto:YOUR_EMAIL_ADDRESS">
+        ✉ &nbsp; Send Email
+      </a>
+  
+      <div class="contact-footer">
+        Thanks for visiting my website ❤️
+      </div>
+  
+    </div>
+  </div>
+  <script>
+    const contactOpen = document.getElementById("contactOpen");
+      const contactClose = document.getElementById("contactClose");
+      const contactPopup = document.getElementById("contactPopup");
+
+    const lessons = {
+      home: [
+        "aaa sss ddd fff jjj kkk lll ;;;",
+        "asdf jkl; asdf jkl;",
+        "dad sad lad; fall; ask; flask;",
+        "salad; glad; half; all; flag;",
+        "a sad lad; dad asks; all fall"
+      ],
+      top: [
+        "qqq www eee rrr ttt yyy uuu iii ooo ppp",
+        "qw we er rt ty yu ui io op",
+        "type; write; poet; power;",
+        "quiet; query; poetry; wire;",
+        "we write; you type; our power"
+      ],
+      bottom: [
+        "zzz xxx ccc vvv bbb nnn mmm",
+        "zx xc cv vb bn nm",
+        "zxcv; bnm; nmv; cvb;",
+        "zxcv bnm; mnbv cxz;",
+        "zxcv nm; cvbnm; mnbvcxz"
+      ],
+      mixed: [
+        "asdf jkl; qwer uiop",
+        "zxcv bnm; qaz wsx",
+        "quick; quiz; type; write;",
+        "we can type; dad is glad;",
+        "practice makes typing easier"
+      ]
+    };
+    const nextMode = { home: "top", top: "bottom", bottom: "mixed", mixed: "home" };
+    const modeNames = { home: "Home row practice", top: "Top row practice", bottom: "Bottom row practice", mixed: "Mixed practice" };
+    const keys = { number: ["`", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=", "Bksp"], top: ["Tab", "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "[", "]", "\\"], home: ["Caps", "A", "S", "D", "F", "G", "H", "J", "K", "L", ";", "'", "Enter"], bottom: ["Shift", "Z", "X", "C", "V", "B", "N", "M", ",", ".", "/", "Shift"], space: ["Ctrl", "Alt", "Space", "Alt", "Ctrl"] };
+    const $ = id => document.getElementById(id);
+    let mode = "top", line = 0, target = "", startedAt = null, deadline = null, timerId = null, finished = false, correct = 0, mistakes = 0, typedCount = 0, completedLines = 0, baseCorrect = 0, baseMistakes = 0, baseTyped = 0;
+    function buildKeys(id, list) { $(id).innerHTML = ""; list.forEach(k => { let e = document.createElement("div"); e.className = "key" + (["Bksp", "Tab", "Caps", "Enter", "Shift", "Space", "Ctrl", "Alt"].includes(k) ? " wide" : ""); e.dataset.key = k === "Space" ? " " : k.toUpperCase(); e.textContent = k; $(id).appendChild(e) }) }
+    buildKeys("numberRow", keys.number); buildKeys("topRow", keys.top); buildKeys("homeRow", keys.home); buildKeys("bottomRow", keys.bottom); buildKeys("spaceRow", keys.space);
+    function setMode(m) { mode = m; document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.mode === m)); $("modeLabel").textContent = modeNames[m]; resetLesson() }
+    function resetLesson() { clearInterval(timerId); timerId = null; line = 0; startedAt = null; deadline = null; finished = false; correct = 0; mistakes = 0; typedCount = 0; completedLines = 0; baseCorrect = 0; baseMistakes = 0; baseTyped = 0; $("overlay").classList.remove("show"); $("typing").disabled = false; $("typing").value = ""; $("instruction"); loadLine(); updateStats(); $("typing").focus() }
+    function loadLine() { target = lessons[mode][line]; $("typing").value = ""; $("lineInfo").textContent = `Line ${line + 1} of ${lessons[mode].length} · Timer starts with your first keystroke`; $("progress").style.width = (line / lessons[mode].length * 100) + "%"; render(); highlight(); $("typing").focus() }
+    function render() { const val = $("typing").value; let out = ""; for (let i = 0; i < target.length; i++) { let cls = i < val.length ? (val[i] === target[i] ? "done" : "wrong") : (i === val.length ? "current" : "pending"); out += `<span class="${cls}">${target[i] === " " ? "&nbsp;" : esc(target[i])}</span>` } $("prompt").innerHTML = out }
+    function esc(s) { return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])) }
+    function highlight() { let ch = target[$("typing").value.length]?.toUpperCase(); document.querySelectorAll(".key").forEach(k => { k.classList.toggle("target", !!ch && k.dataset.key === ch); k.classList.toggle("bottom", !!ch && k.dataset.key === ch && (mode === "bottom" || mode === "mixed")) }) }
+    function stats() { const elapsed = startedAt ? (Date.now() - startedAt) / 1000 : 0; const allCorrect = baseCorrect + correct, allMistakes = baseMistakes + mistakes, allTyped = baseTyped + typedCount; const wpm = elapsed > 0 ? Math.round((allCorrect / 5) / (elapsed / 60)) : 0; const accuracy = allTyped ? Math.round(allCorrect / allTyped * 100) : 100; return { elapsed, wpm, accuracy, allCorrect, allMistakes, allTyped } }
+    function updateStats() { let s = stats(); $("wpm").textContent = s.wpm; $("accuracy").textContent = s.accuracy + "%"; if (deadline) { let left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000)); $("time").textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}` } else $("time").textContent = startedAt ? Math.floor(s.elapsed) + "s" : "Untimed" }
+    function startClock() { if (startedAt || finished) return; startedAt = Date.now(); let duration = Number($("duration").value); if (duration > 0) deadline = startedAt + duration * 1000; timerId = setInterval(() => { updateStats(); if (deadline && Date.now() >= deadline) finish("Time is up!"); }, 200) }
+    $("typing").addEventListener("input", () => { if (finished) return; startClock(); let val = $("typing").value; correct = 0; mistakes = 0; typedCount = val.length; for (let i = 0; i < val.length; i++) { if (val[i] === target[i]) correct++; else mistakes++ } render(); highlight(); updateStats(); if (val.length >= target.length) { if (val === target) { baseCorrect += correct; baseMistakes += mistakes; baseTyped += typedCount; correct = 0; mistakes = 0; typedCount = 0; completedLines++; if (line === lessons[mode].length - 1) { finish("All practice lines completed!") } else { line++; loadLine(); updateStats() } } else { $("lineInfo").textContent = `Line ${line + 1} of ${lessons[mode].length} · Fix the red letters to complete this line` } } });
+    function finish(message) { if (finished) return; finished = true; clearInterval(timerId); timerId = null; $("typing").disabled = true; let s = stats(); $("progress").style.width = (completedLines / lessons[mode].length * 100) + "%"; $("resultTitle").textContent = message; $("resultMessage").textContent = modeNames[mode] + " · Your practice summary"; $("rWpm").textContent = s.wpm; $("rAccuracy").textContent = s.accuracy + "%"; $("rCorrect").textContent = s.allCorrect; $("rMistakes").textContent = s.allMistakes; $("rTime").textContent = Math.floor(s.elapsed) + "s"; $("rLines").textContent = completedLines + "/" + lessons[mode].length; $("nextRow").textContent = "Next: " + ({ home: "Top Row", top: "Bottom Row", bottom: "Mixed", mixed: "Home Row" }[mode]) + " →"; $("nextRow").disabled = false; $("overlay").classList.add("show") }
+    document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+    $("duration").addEventListener("change", () => { if (startedAt) { alert("Time limit changed for the next restart. Press Restart to apply it."); } });
+    $("restart").addEventListener("click", resetLesson); $("okRestart").addEventListener("click", resetLesson); $("nextRow").addEventListener("click", () => setMode(nextMode[mode]));
+    $("typing").addEventListener("keydown", e => { if (e.key === "Enter" && finished) { e.preventDefault(); resetLesson() } });
+    resetLesson();
+    contactOpen.addEventListener("click", () => {
+        contactPopup.classList.add("show");
+      });
+
+      contactClose.addEventListener("click", () => {
+        contactPopup.classList.remove("show");
+      });
+
+      contactPopup.addEventListener("click", (e) => {
+        if (e.target === contactPopup) {
+          contactPopup.classList.remove("show");
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          contactPopup.classList.remove("show");
+        }
+      });
+  </script>
+</body>
+
+</html>
